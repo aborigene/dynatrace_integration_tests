@@ -1,0 +1,326 @@
+{
+    "version": 20,
+    "variables": [],
+    "tiles": {
+        "0": {
+            "type": "data",
+            "title": "CPU Usage",
+            "query": "timeseries { avg(custom.demo.cpu.usage), value.A = avg(custom.demo.cpu.usage, scalar: true) }",
+            "queryConfig": {
+                "version": "18.0.1",
+                "subQueries": [
+                    {
+                        "id": "A",
+                        "isEnabled": true,
+                        "datatype": "metrics",
+                        "metric": {
+                            "key": "custom.demo.cpu.usage",
+                            "aggregation": "avg"
+                        }
+                    }
+                ]
+            },
+            "subType": "dql-builder-metrics",
+            "visualization": "lineChart",
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            },
+            "visualizationSettings": {
+                "autoSelectVisualization": true,
+                "table": {
+                    "hideColumnsForLargeResults": true
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            }
+        },
+        "1": {
+            "type": "data",
+            "title": "Memory Usage",
+            "query": "timeseries { avg(custom.demo.memory.usage), value.A = avg(custom.demo.memory.usage, scalar: true) }",
+            "queryConfig": {
+                "version": "18.0.1",
+                "subQueries": [
+                    {
+                        "id": "A",
+                        "isEnabled": true,
+                        "datatype": "metrics",
+                        "metric": {
+                            "key": "custom.demo.memory.usage",
+                            "aggregation": "avg"
+                        }
+                    }
+                ]
+            },
+            "subType": "dql-builder-metrics",
+            "visualization": "lineChart",
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            },
+            "visualizationSettings": {
+                "autoSelectVisualization": true,
+                "table": {
+                    "hideColumnsForLargeResults": true
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            }
+        },
+        "2": {
+            "type": "data",
+            "title": "Response Time",
+            "query": "timeseries { avg(custom.demo.response.time), value.A = avg(custom.demo.response.time, scalar: true) }",
+            "queryConfig": {
+                "version": "18.0.1",
+                "subQueries": [
+                    {
+                        "id": "A",
+                        "isEnabled": true,
+                        "datatype": "metrics",
+                        "metric": {
+                            "key": "custom.demo.response.time",
+                            "aggregation": "avg"
+                        }
+                    }
+                ]
+            },
+            "subType": "dql-builder-metrics",
+            "visualization": "lineChart",
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            },
+            "visualizationSettings": {
+                "autoSelectVisualization": true,
+                "table": {
+                    "hideColumnsForLargeResults": true
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            }
+        },
+        "3": {
+            "type": "data",
+            "title": "Request Count",
+            "query": "timeseries { avg(custom.demo.request.count), value.A = avg(custom.demo.request.count, scalar: true) }",
+            "queryConfig": {
+                "version": "18.0.1",
+                "subQueries": [
+                    {
+                        "id": "A",
+                        "isEnabled": true,
+                        "datatype": "metrics",
+                        "metric": {
+                            "key": "custom.demo.request.count",
+                            "aggregation": "avg"
+                        }
+                    }
+                ]
+            },
+            "subType": "dql-builder-metrics",
+            "visualization": "lineChart",
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            },
+            "visualizationSettings": {
+                "autoSelectVisualization": true,
+                "table": {
+                    "hideColumnsForLargeResults": true
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            }
+        },
+        "4": {
+            "type": "data",
+            "title": "Error Rate",
+            "query": "timeseries { avg(custom.demo.error.rate), value.A = avg(custom.demo.error.rate, scalar: true) }",
+            "queryConfig": {
+                "version": "18.0.1",
+                "subQueries": [
+                    {
+                        "id": "A",
+                        "isEnabled": true,
+                        "datatype": "metrics",
+                        "metric": {
+                            "key": "custom.demo.error.rate",
+                            "aggregation": "avg"
+                        }
+                    }
+                ]
+            },
+            "subType": "dql-builder-metrics",
+            "visualization": "lineChart",
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            },
+            "visualizationSettings": {
+                "autoSelectVisualization": true,
+                "table": {
+                    "hideColumnsForLargeResults": true
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            }
+        },
+        "5": {
+            "type": "data",
+            "title": "Demo Logs",
+            "query": "fetch logs\n| filter log.source == \"demo-script\"\n| limit 100",
+            "queryConfig": {
+                "version": "18.0.1",
+                "subQueries": [
+                    {
+                        "id": "A",
+                        "isEnabled": true,
+                        "datatype": "logs",
+                        "filter": "log.source = demo-script "
+                    }
+                ],
+                "globalCommands": {
+                    "limit": 100
+                }
+            },
+            "subType": "dql-builder-logs",
+            "visualization": "table",
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            },
+            "visualizationSettings": {
+                "autoSelectVisualization": true,
+                "table": {
+                    "hideColumnsForLargeResults": true,
+                    "columnTypeOverrides": [
+                        {
+                            "fields": [
+                                "content"
+                            ],
+                            "id": 1763414667038,
+                            "value": "log-content"
+                        }
+                    ]
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            }
+        },
+        "6": {
+            "type": "data",
+            "title": "Business Events",
+            "query": "fetch bizevents\n| filter event.provider == \"demo-script\"",
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            },
+            "visualizationSettings": {
+                "autoSelectVisualization": true,
+                "table": {
+                    "hideColumnsForLargeResults": true
+                }
+            },
+            "visualization": "table",
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            }
+        }
+    },
+    "layouts": {
+        "0": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 5
+        },
+        "1": {
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 5
+        },
+        "2": {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 5
+        },
+        "3": {
+            "x": 6,
+            "y": 5,
+            "w": 6,
+            "h": 5
+        },
+        "4": {
+            "x": 0,
+            "y": 10,
+            "w": 6,
+            "h": 5
+        },
+        "5": {
+            "x": 0,
+            "y": 15,
+            "w": 12,
+            "h": 6
+        },
+        "6": {
+            "x": 0,
+            "y": 21,
+            "w": 12,
+            "h": 6
+        }
+    },
+    "importedWithCode": false,
+    "settings": {}
+}
